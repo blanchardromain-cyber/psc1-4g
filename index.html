@@ -109,7 +109,7 @@ function apiDemo(action, d) {
     const s = bdd.sessions.find(x => x.id === d.sessionId);
     if (!s || !s.ouverte) return fini({ ok: false, erreur: "Session fermée." });
     const dansSession = bdd.inscriptions.filter(i => i.sessionId === d.sessionId).length * 2;
-    if (dansSession + 2 > s.capacite) return fini({ ok: false, erreur: "Plus de place sur cette date." });
+    if (dansSession + 2 > s.capacite) return fini({ ok: false, erreur: "Plus de place sur cette session." });
     const dejaInscrits = bdd.inscriptions.flatMap(i => [i.pseudo1, i.pseudo2]);
     if (dejaInscrits.includes(session.pseudo)) return fini({ ok: false, erreur: "Tu es déjà inscrit(e)." });
     if (dejaInscrits.includes(d.binome)) return fini({ ok: false, erreur: d.binome + " est déjà inscrit(e)." });
@@ -195,9 +195,9 @@ function dessiner() {
       h += '<label>Ton binôme : <select id="binome-' + s.id + '">' +
         etat.eleves.filter(p => p !== session.pseudo).map(p => "<option>" + echap(p) + "</option>").join("") +
         "</select></label>";
-      h += '<button class="principal" onclick="inscrire(\'' + s.id + '\')">S\'inscrire à cette date</button>';
+      h += '<button class="principal" onclick="inscrire(\'' + s.id + '\')">S\'inscrire à cette session</button>';
     }
-    if (estProf) h += '<button class="sec" style="margin-top:6px" onclick="basculer(\'' + s.id + '\')">' + (s.ouverte ? "Fermer" : "Ouvrir") + " cette date</button>";
+    if (estProf) h += '<button class="sec" style="margin-top:6px" onclick="basculer(\'' + s.id + '\')">' + (s.ouverte ? "Fermer" : "Ouvrir") + " cette session</button>";
     h += "</div>";
   });
   if (!sessionsVisibles.length) h += '<div class="carte">Aucune date ouverte pour le moment — reviens plus tard !</div>';
